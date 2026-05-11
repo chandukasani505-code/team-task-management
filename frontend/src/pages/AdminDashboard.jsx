@@ -110,7 +110,7 @@ const AdminDashboard = () => {
         const newMessage = await res.json();
         setReplyText('');
         // Refresh chat
-        const chatRes = await fetch(`http://127.0.0.1:5005/api/messages/${activeChat._id}`, { headers: getAuthHeaders() });
+        const chatRes = await fetch(`/api/messages/${activeChat._id}`, { headers: getAuthHeaders() });
         const chatData = await chatRes.json();
         setActiveChat(prev => ({ ...prev, history: chatData }));
       }
