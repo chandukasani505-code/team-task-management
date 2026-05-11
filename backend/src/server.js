@@ -34,8 +34,13 @@ app.use('/api/messages', require('./routes/messageRoutes'));
 const frontendPath = path.join(__dirname, '../../frontend/dist');
 app.use(express.static(frontendPath));
 
-app.get('*', (req, res) => {
-  if (req.path.startsWith('/api')) return res.status(404).json({ message: 'API route not found' });
+app.use((req, res) => {
+  if (req.path.startsWith('/api')) {
+    return res.status(404).json({
+      success: false,
+      message: "Route not found"
+    });
+  }
   res.sendFile(path.join(frontendPath, 'index.html'));
 });
 
