@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config({ path: './.env' }); // Path is relative to cwd (backend folder)
 const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 const connectDB = require('./config/db');
 
 const app = express();
